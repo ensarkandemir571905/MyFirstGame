@@ -1,45 +1,6 @@
-// MyGame - zwei Blöcke, die voneinander und vom Rand abprallen
+// MyGame - zwei Blöcke und zwei Kreise, die vom Rand abprallen (Blöcke auch voneinander)
 import { Game, GameFramework } from "./index.js";
-const WIDTH = 800;
-const HEIGHT = 600;
-const BLOCK_SIZE = 50;
-class Block {
-    constructor(x, y, vx, // Geschwindigkeit nach rechts (Pixel pro Sekunde)
-    vy, // Geschwindigkeit nach unten (Pixel pro Sekunde)
-    color) {
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.color = color;
-    }
-    move(deltaTime) {
-        this.x += this.vx * deltaTime;
-        this.y += this.vy * deltaTime;
-    }
-    bounceOffWalls() {
-        if (this.x < 0) {
-            this.x = 0;
-            this.vx = Math.abs(this.vx);
-        }
-        else if (this.x + BLOCK_SIZE > WIDTH) {
-            this.x = WIDTH - BLOCK_SIZE;
-            this.vx = -Math.abs(this.vx);
-        }
-        if (this.y < 0) {
-            this.y = 0;
-            this.vy = Math.abs(this.vy);
-        }
-        else if (this.y + BLOCK_SIZE > HEIGHT) {
-            this.y = HEIGHT - BLOCK_SIZE;
-            this.vy = -Math.abs(this.vy);
-        }
-    }
-    render(ctx) {
-        ctx.fillStyle = this.color;
-        ctx.fillRect(this.x, this.y, BLOCK_SIZE, BLOCK_SIZE);
-    }
-}
+import { Block, Circle, WIDTH, HEIGHT, BLOCK_SIZE } from "./Block.js";
 class MyGame extends Game {
     constructor() {
         super(...arguments);
@@ -49,6 +10,8 @@ class MyGame extends Game {
         this.blocks = [
             new Block(100, 100, 200, 150, "black"),
             new Block(600, 400, -180, -120, "red"),
+            new Circle(300, 50, 160, 220, "gold"),
+            new Circle(500, 300, -240, 130, "gold"),
         ];
     }
     update(deltaTime) {
